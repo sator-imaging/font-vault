@@ -1,0 +1,14 @@
+/*
+.*
+
+!.github
+!scripts
+
+!.gitignore
+!mise.*
+!all-run.sh
+
+*.md
+!CHANGELOG.md
+!LICENSE*
+!README*.md

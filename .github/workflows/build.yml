@@ -1,0 +1,71 @@
+name: Build fonts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.font }}
+    strategy:
+      fail-fast: false
+      matrix:
+        font:
+          - JetBrainsLINE35
+          - JetBrainsNotoJP35
+          - NotoSansLINE35
+          - NotoSansMonoJP35
+
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/setup-env.sh
+      - run: bash scripts/download-assets.sh
+
+      - run: bash "scripts/$FONT_FAMILY.sh"
+        env:
+          FONT_FAMILY: ${{ matrix.font }}
+
+      - run: .venv/bin/python scripts/generate-font-samples.py
+
+      - run: cat "built-$FONT_FAMILY/README.md" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          FONT_FAMILY: ${{ matrix.font }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-${{ matrix.font }}
+          path: built-${{ matrix.font }}/
+          if-no-files-found: error
+
+  pull-request:
+    name: Create pull request with generated fonts
+    needs: build
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: generated-fonts-pr-${{ github.ref }}
+      cancel-in-progress: false
+
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: built-*
+          path: .
+
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          add-paths: built-*/
+          base: ${{ github.ref_name }}
+          branch:   bot/resource-update
+          title: '[bot] Resource Update'
+          author:    'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
+          committer: 'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
