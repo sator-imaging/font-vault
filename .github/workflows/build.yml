@@ -9,6 +9,9 @@ permissions:
 jobs:
   build:
     timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
     strategy:
       fail-fast: false
       matrix:
@@ -40,29 +43,14 @@ jobs:
           archive: false
           retention-days: 3
           if-no-files-found: error
-
-  pull-request:
-    needs: build
-    permissions:
-      contents: write
-      pull-requests: write
-
-    runs-on: ubuntu-slim
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          ref: ${{ github.ref_name }}
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: built-*
-          path: .
-      - run: git add --force -- built-*/
+      - run: git add --force -- "built-$FONT_FAMILY/"
+        env:
+          FONT_FAMILY: ${{ matrix.font }}
       - uses: peter-evans/create-pull-request@v7
         with:
           base: ${{ github.ref_name }}
-          branch:            bot/generated-fonts
-          title:          '[bot] Generated Fonts'
-          commit-message: '[bot] Generated Fonts'
+          branch:            bot/generated-fonts--${{ matrix.font }}
+          title:          '[bot] Generated Fonts (${{ matrix.font }})'
+          commit-message: '[bot] Generated Fonts (${{ matrix.font }})'
           author:    'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
           committer: 'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'

@@ -13,7 +13,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 
-SAMPLE_TEXT = "Ragefully MID QO0jilqy7193 === != -> >= ◆□◎→　ろあえがザぶダ刃直海角骨入"
+SAMPLE_TEXT = "Ragefully WMIDQO0jilmnqy7193 === != -> >= ◆□◎→　ろあーえがザぶダロ口刃直海角骨入"
 SECTION_TITLES = {"": "Standard", "J": "Japanese Symbols", "L": "Ligature", "Z": "Zenkaku-space Visible"}
 WEIGHTS = ("Thin", "Regular", "Bold", "ExtraBold")
 FONT_SUFFIX = re.compile(r"_(Thin|Regular|Bold|ExtraBold)(Italic)?(?:_([JLZ]))?\.ttf$")
