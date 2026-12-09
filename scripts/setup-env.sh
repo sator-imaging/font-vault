@@ -5,7 +5,7 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 sudo apt-get update
-sudo apt-get install -y fontforge python3-fontforge python3-venv ttfautohint libharfbuzz-bin
+sudo apt-get install -y fontforge python3-fontforge python3-venv ttfautohint libharfbuzz-bin cmake
 
 # Python パッケージはシステムの Python から分離する。
 python3 -m venv .venv
