@@ -13,6 +13,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import fontforge
 import psMat
+from jpdoc import JPDOC_CODEPOINTS, remove_jpdoc_symbols
 
 # 作業ディレクトリに依存せず、スクリプトと同じ場所の build.ini を使う。
 settings = configparser.ConfigParser()
@@ -47,6 +48,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ligature", action="store_true")
     parser.add_argument("--nerd-console", action="store_true")
+    parser.add_argument("--jpdoc", action="store_true")
     parser.add_argument("--visible-zenkaku-space", action="store_true")
     args = parser.parse_args()
     if args.ligature and not font_profile.getboolean("HAS_LIGATURES"):
@@ -79,11 +81,14 @@ def generate_font(jp_style, eng_style, merged_style):
         add_console_glyphs(eng_font)
 
     # 重複するグリフを削除する
+    if options["jpdoc"]:
+        remove_jpdoc_symbols(eng_font)
     jp_font = delete_duplicate_glyphs(jp_font, eng_font)
 
     # 日本語グリフの斜体を生成する
     if "Italic" in merged_style:
-        transform_italic_glyphs(jp_font)
+        upright_codepoints = frozenset(JPDOC_CODEPOINTS) if options["jpdoc"] else frozenset()
+        transform_italic_glyphs(jp_font, upright_codepoints)
         # Noto Sans Mono は立体を入力に使うため、日本語側と同じ角度で傾ける。
         if font_profile.getboolean("SYNTHESIZE_ENG_ITALICS"):
             transform_italic_glyphs(eng_font)
@@ -107,6 +112,7 @@ def generate_font(jp_style, eng_style, merged_style):
         code
         for option, code in (
             ("nerd_console", "C"),
+            ("jpdoc", "J"),
             ("ligature", "L"),
             ("visible_zenkaku_space", "Z"),
         )
@@ -511,12 +517,17 @@ def remove_lookups(font, remove_gsub=True, remove_gpos=True):
             font.removeLookup(lookup)
 
 
-def transform_italic_glyphs(font):
+def transform_italic_glyphs(font, upright_codepoints: frozenset[int] = frozenset()):
     """立体の送り幅を保って斜体を生成する"""
     # 傾きを設定する
     font.italicangle = -ITALIC_ANGLE
-    # 全グリフを斜体に変換
     for glyph in font.glyphs():
+        # JPDOC が優先した記号の形を保つ。別の Unicode に割り当てられた同じグリフも含む。
+        if upright_codepoints and (
+            glyph.unicode in upright_codepoints
+            or any(codepoint in upright_codepoints for codepoint, selector, _ in glyph.altuni or () if selector == -1)
+        ):
+            continue
         orig_width = glyph.width
         glyph.transform(psMat.skew(ITALIC_ANGLE * math.pi / 180))
         glyph.transform(psMat.translate(-40, 0))

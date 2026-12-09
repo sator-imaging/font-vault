@@ -1,5 +1,7 @@
 /*
 .*
+__pycache__
+node_modules
 
 !.github
 !scripts
@@ -12,3 +14,8 @@
 !CHANGELOG.md
 !LICENSE*
 !README*.md
+
+!built-*/
+!built-*/**.md
+!source-*/
+!ttf-*/

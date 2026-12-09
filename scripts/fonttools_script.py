@@ -3,6 +3,7 @@
 import configparser
 import glob
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -40,10 +41,10 @@ def edit_fonts(specific_variant: str):
     """フォントを編集する"""
 
     # オプションの並びを固定して別バリアントの中間ファイルを巻き込まない。
-    variants = {"", "_C", "_Z", "_CZ"}
-    if font_profile.getboolean("HAS_LIGATURES"):
-        variants.update({"_L", "_CL", "_LZ", "_CLZ"})
-    if specific_variant is not None and specific_variant not in variants:
+    variant_order = "C?J?L?Z?" if font_profile.getboolean("HAS_LIGATURES") else "C?J?Z?"
+    if specific_variant and (
+        specific_variant == "_" or not re.fullmatch(f"_{variant_order}", specific_variant)
+    ):
         raise SystemExit(f"Unknown variant: {specific_variant}")
     variant_pattern = "*" if specific_variant is None else specific_variant
     file_pattern = f"{FONTFORGE_PREFIX}{FILE_NAME_PREFIX}{variant_pattern}-*-eng.ttf"

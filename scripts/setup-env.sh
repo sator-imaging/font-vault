@@ -9,4 +9,4 @@ sudo apt-get install -y fontforge python3-fontforge python3-venv ttfautohint lib
 
 # Python パッケージはシステムの Python から分離する。
 python3 -m venv .venv
-.venv/bin/python -m pip install fonttools ttfautohint-py
+.venv/bin/python -m pip install fonttools ttfautohint-py Pillow

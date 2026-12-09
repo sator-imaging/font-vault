@@ -9,15 +9,19 @@ export FONT_BUILD_PROFILE="$1"
 configured_ligature_states="$(.venv/bin/python scripts/fonttools_script.py --ligature-states)"
 read -r -a ligature_states <<< "$configured_ligature_states"
 
-for nerd_console in off on; do
+for console_and_jpdoc in '' C J CJ; do
     for ligature in "${ligature_states[@]}"; do
         for visible_zenkaku_space in off on; do
             fontforge_options=()
             variant_codes=""
 
-            if [[ $nerd_console == on ]]; then
+            if [[ $console_and_jpdoc == *C* ]]; then
                 fontforge_options+=(--nerd-console)
                 variant_codes+="C"
+            fi
+            if [[ $console_and_jpdoc == *J* ]]; then
+                fontforge_options+=(--jpdoc)
+                variant_codes+="J"
             fi
             if [[ $ligature == on ]]; then
                 fontforge_options+=(--ligature)
