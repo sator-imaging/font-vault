@@ -19,22 +19,30 @@
 
 ## JetBrains Mono + 日本語フォント
 
-### [LINE Seed JP](./built-JetBrainsLINE35)
+### [JetBrains LINE 35](./built-JetBrainsLINE35)
+
+JetBrains Mono + LINE Seed JP
 
 ![](./built-JetBrainsLINE35/hero.png)
 
-### [Noto Sans JP](./built-JetBrainsNotoJP35)
+### [JetBrains Noto JP 35](./built-JetBrainsNotoJP35)
+
+JetBrains Mono + Noto Sans JP
 
 ![](./built-JetBrainsNotoJP35/hero.png)
 
 
 ## Noto Sans Mono + 日本語フォント
 
-### [LINE Seed JP](./built-NotoSansLINE35)
+### [Noto Sans LINE 35](./built-NotoSansLINE35)
+
+Noto Sans Mono + LINE Seed JP
 
 ![](./built-NotoSansLINE35/hero.png)
 
-### [Noto Sans JP](./built-NotoSansMonoJP35)
+### [Noto Sans Mono JP 35](./built-NotoSansMonoJP35)
+
+Noto Sans Mono + Noto Sans JP
 
 ![](./built-NotoSansMonoJP35/hero.png)
 
