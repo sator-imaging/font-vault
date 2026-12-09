@@ -65,8 +65,8 @@ jobs:
             built-NotoSansLINE35/
             built-NotoSansMonoJP35/
           base: ${{ github.ref_name }}
-          branch:           bot/generated-fonts
-          title:         '[bot] Generated Fonts'
-          commit-mesage: '[bot] Generated Fonts'
+          branch:            bot/generated-fonts
+          title:          '[bot] Generated Fonts'
+          commit-message: '[bot] Generated Fonts'
           author:    'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
           committer: 'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
