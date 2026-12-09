@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 
 import base64
 import html
@@ -124,7 +124,7 @@ def generate_samples(directory: Path, renderer: str) -> None:
     document.extend(("</body>", "</html>"))
     # HTML も再出力できるようにコードを残す。
     # (directory / "index.html").write_text("\n".join(document) + "\n", encoding="utf-8")
-    (directory / "README.md").write_text(f"# {family_title}\n\n{image_tag}  \n", encoding="utf-8")
+    (directory / "README.md").write_text(f"# {family_title}\n\n![{family_title}](hero.png)\n", encoding="utf-8")
     # ジョブサマリーで相対パスに依存しないよう、JPEG を別の文書に埋め込む。
     with Image.open(BytesIO(png)) as image, BytesIO() as jpeg:
         image.save(jpeg, format="JPEG", quality=80)

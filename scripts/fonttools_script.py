@@ -1,4 +1,4 @@
-#!/bin/env python3
+#!/usr/bin/env python
 
 import configparser
 import glob
@@ -132,8 +132,6 @@ def fix_font_tables(style, variant):
     fix_os2_table(xml, style, flag_35=True)
     # post テーブルを編集
     fix_post_table(xml, flag_35=True)
-    # name テーブルを編集
-    fix_name_table(xml, variant)
 
     # ttxファイルを上書き保存
     xml.write(
@@ -261,13 +259,6 @@ def fix_post_table(xml: ET, flag_35):
     # タグ形式: <isFixedPitch value="0"/>
     is_fixed_pitch = 0 if flag_35 else 1
     xml.find("post/isFixedPitch").set("value", str(is_fixed_pitch))
-
-
-def fix_name_table(xml: ET, variant: str):
-    # ファミリー名を共通にしても、別オプションのフォントを一意に識別できるようにする。
-    for element in xml.findall("name/namerecord"):
-        if element.get("nameID") in {"3", "6"}:
-            element.text = element.text.strip() + variant
 
 
 if __name__ == "__main__":

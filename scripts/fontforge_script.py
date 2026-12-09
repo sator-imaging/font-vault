@@ -145,8 +145,10 @@ def generate_font(jp_style, eng_style, merged_style):
         if name_id == "Copyright"
     )
     copyright_notice = "\n".join(copyright_notices)
-    edit_meta_data(eng_font, merged_style, "", cap_height, x_height, copyright_notice)
-    edit_meta_data(jp_font, merged_style, "", cap_height, x_height, copyright_notice)
+    # 同じバリエーションのウェイトと斜体は、共通のファミリー名でまとめる。
+    font_family = f"{FONT_NAME} {variant_codes}" if variant_codes else FONT_NAME
+    edit_meta_data(eng_font, merged_style, font_family, cap_height, x_height, copyright_notice)
+    edit_meta_data(jp_font, merged_style, font_family, cap_height, x_height, copyright_notice)
 
     # ttfファイルに保存
     # ヒンティングが残っていると不具合に繋がりがちなので外す。
@@ -915,18 +917,14 @@ def delete_glyphs_with_duplicate_glyph_names(font):
             glyph_name_set.add(glyph.glyphname)
 
 
-def edit_meta_data(font, weight: str, variant: str, cap_height: int, x_height: int, copyright_notice: str):
+def edit_meta_data(font, weight: str, font_family: str, cap_height: int, x_height: int, copyright_notice: str):
     """フォント内のメタデータを編集する"""
     font.ascent = EM_ASCENT
     font.descent = EM_DESCENT
 
-    # 現行プロファイルは名称に幅を含むため、旧バリアント名の幅設定を必要としない。
-    if variant and settings.get("DEFAULT", "WIDTH_35_STR") in variant and not options.get("nerd-font"):
-        os2_ascent = OS2_ASCENT + 60
-        os2_descent = OS2_DESCENT + 60
-    else:
-        os2_ascent = OS2_ASCENT
-        os2_descent = OS2_DESCENT
+    # バリエーション名に関係なく、同じプロファイルの行メトリクスを使う。
+    os2_ascent = OS2_ASCENT
+    os2_descent = OS2_DESCENT
 
     font.os2_winascent = os2_ascent
     font.os2_windescent = os2_descent
@@ -987,9 +985,6 @@ at: http://scripts.sil.org/OFL""",
         or "Bold" == weight
         or "BoldItalic" == weight
     ):
-        font_family = FONT_NAME
-        if variant != "":
-            font_family += f" {variant}".replace(" 35", "35")
         # OpenType のサブファミリー名はファイル名と別に、既存の Italic を保持する。
         font_weight = "Italic" if weight == "RegularItalic" else weight
         if weight == "BoldItalic":
@@ -1001,9 +996,6 @@ at: http://scripts.sil.org/OFL""",
         font.fullname = f"{font_family} {font_weight}"
         font.weight = font_weight.split(" ")[0]
     else:
-        font_family = FONT_NAME
-        if variant != "":
-            font_family += f" {variant}".replace(" 35", "35")
         font_weight = weight
         if "Italic" in weight:
             font_weight = font_weight.replace("Italic", " Italic")
@@ -1016,10 +1008,9 @@ at: http://scripts.sil.org/OFL""",
         font.fontname = f"{font_family}-{font_weight}".replace(" ", "")
         font.fullname = f"{font_family} {font_weight}"
         font.weight = font_weight.split(" ")[0]
-        # 優先フォントファミリー名
-        font.appendSFNTName(0x409, 16, font_family)
-        # 優先フォントスタイル
-        font.appendSFNTName(0x409, 17, font_weight)
+    # 互換用サブファミリーとは別に、全スタイルを優先ファミリー名でまとめる。
+    font.appendSFNTName(0x409, 16, font_family)
+    font.appendSFNTName(0x409, 17, font_weight)
 
 
 if __name__ == "__main__":

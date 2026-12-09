@@ -27,13 +27,7 @@ download_fonts ttf-NotoSansMono notosansmono \
 download_fonts ttf-NotoSansJP notosansjp \
     'NotoSansJP[wght].ttf'
 
-# JetBrains Mono は公式 ZIP から取得する。旧 Google Fonts の行は残して実行対象から外す。
-if false; then
-download_fonts ttf-JetBrainsMono jetbrainsmono \
-    'JetBrainsMono[wght].ttf' \
-    'JetBrainsMono-Italic[wght].ttf'
-fi
-
+# JetBrains Mono はリガチャ対応の為に公式 ZIP から取得する。
 mkdir -p -- ttf-JetBrainsMono
 jetbrains_stage="$(mktemp -d /tmp/jetbrains-mono.XXXXXX)"
 trap 'rm -rf -- "$jetbrains_stage"' EXIT
@@ -69,28 +63,17 @@ download_fonts ttf-LINESeedJP lineseedjp \
 
 # Variable Font からウェイト抽出
 # JetBrains Mono の静的 TTF は公式 ZIP を使うため、旧エクスポート行は実行しない。
-if false; then
-.venv/bin/fonttools varLib.instancer 'ttf-JetBrainsMono/JetBrainsMono[wght].ttf'        --static wght=800 -o ttf-JetBrainsMono/JetBrainsMono-ExtraBold.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-JetBrainsMono/JetBrainsMono[wght].ttf'        --static wght=700 -o ttf-JetBrainsMono/JetBrainsMono-Bold.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-JetBrainsMono/JetBrainsMono[wght].ttf'        --static wght=400 -o ttf-JetBrainsMono/JetBrainsMono-Regular.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-JetBrainsMono/JetBrainsMono[wght].ttf'        --static wght=100 -o ttf-JetBrainsMono/JetBrainsMono-Thin.ttf
-
-.venv/bin/fonttools varLib.instancer 'ttf-JetBrainsMono/JetBrainsMono-Italic[wght].ttf' --static wght=800 -o ttf-JetBrainsMono/JetBrainsMono-ExtraBoldItalic.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-JetBrainsMono/JetBrainsMono-Italic[wght].ttf' --static wght=700 -o ttf-JetBrainsMono/JetBrainsMono-BoldItalic.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-JetBrainsMono/JetBrainsMono-Italic[wght].ttf' --static wght=400 -o ttf-JetBrainsMono/JetBrainsMono-RegularItalic.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-JetBrainsMono/JetBrainsMono-Italic[wght].ttf' --static wght=100 -o ttf-JetBrainsMono/JetBrainsMono-ThinItalic.ttf
-fi
 
 # wght=900 を ExtraBold として書き出す（Black ではない）
-.venv/bin/fonttools varLib.instancer 'ttf-NotoSansMono/NotoSansMono[wdth,wght].ttf'     --static wght=900 -o ttf-NotoSansMono/NotoSansMono-ExtraBold.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-NotoSansMono/NotoSansMono[wdth,wght].ttf'     --static wght=700 -o ttf-NotoSansMono/NotoSansMono-Bold.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-NotoSansMono/NotoSansMono[wdth,wght].ttf'     --static wght=400 -o ttf-NotoSansMono/NotoSansMono-Regular.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-NotoSansMono/NotoSansMono[wdth,wght].ttf'     --static wght=100 -o ttf-NotoSansMono/NotoSansMono-Thin.ttf
+.venv/bin/fonttools varLib.instancer --static -o ttf-NotoSansMono/NotoSansMono-ExtraBold.ttf 'ttf-NotoSansMono/NotoSansMono[wdth,wght].ttf' wght=900
+.venv/bin/fonttools varLib.instancer --static -o ttf-NotoSansMono/NotoSansMono-Bold.ttf      'ttf-NotoSansMono/NotoSansMono[wdth,wght].ttf' wght=700
+.venv/bin/fonttools varLib.instancer --static -o ttf-NotoSansMono/NotoSansMono-Regular.ttf   'ttf-NotoSansMono/NotoSansMono[wdth,wght].ttf' wght=400
+.venv/bin/fonttools varLib.instancer --static -o ttf-NotoSansMono/NotoSansMono-Thin.ttf      'ttf-NotoSansMono/NotoSansMono[wdth,wght].ttf' wght=100
 
-.venv/bin/fonttools varLib.instancer 'ttf-NotoSansJP/NotoSansJP[wght].ttf'              --static wght=900 -o ttf-NotoSansJP/NotoSansJP-ExtraBold.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-NotoSansJP/NotoSansJP[wght].ttf'              --static wght=700 -o ttf-NotoSansJP/NotoSansJP-Bold.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-NotoSansJP/NotoSansJP[wght].ttf'              --static wght=400 -o ttf-NotoSansJP/NotoSansJP-Regular.ttf
-.venv/bin/fonttools varLib.instancer 'ttf-NotoSansJP/NotoSansJP[wght].ttf'              --static wght=100 -o ttf-NotoSansJP/NotoSansJP-Thin.ttf
+.venv/bin/fonttools varLib.instancer --static -o ttf-NotoSansJP/NotoSansJP-ExtraBold.ttf     'ttf-NotoSansJP/NotoSansJP[wght].ttf' wght=900
+.venv/bin/fonttools varLib.instancer --static -o ttf-NotoSansJP/NotoSansJP-Bold.ttf          'ttf-NotoSansJP/NotoSansJP[wght].ttf' wght=700
+.venv/bin/fonttools varLib.instancer --static -o ttf-NotoSansJP/NotoSansJP-Regular.ttf       'ttf-NotoSansJP/NotoSansJP[wght].ttf' wght=400
+.venv/bin/fonttools varLib.instancer --static -o ttf-NotoSansJP/NotoSansJP-Thin.ttf          'ttf-NotoSansJP/NotoSansJP[wght].ttf' wght=100
 
 mkdir -p -- source-PlemolJP/AdjustedGlyphs source-PlemolJP/nerd-fonts
 
