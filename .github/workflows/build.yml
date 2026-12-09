@@ -57,13 +57,9 @@ jobs:
         with:
           pattern: built-*
           path: .
+      - run: git add --force -- built-*/
       - uses: peter-evans/create-pull-request@v7
         with:
-          add-paths: |
-            built-JetBrainsLINE35/
-            built-JetBrainsNotoJP35/
-            built-NotoSansLINE35/
-            built-NotoSansMonoJP35/
           base: ${{ github.ref_name }}
           branch:            bot/generated-fonts
           title:          '[bot] Generated Fonts'
