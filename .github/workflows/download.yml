@@ -23,7 +23,8 @@ jobs:
       - uses: peter-evans/create-pull-request@v7
         with:
           base: ${{ github.ref_name }}
-          branch:   bot/sync-assets
-          title: '[bot] Sync Assets'
+          branch:           bot/sync-assets
+          title:         '[bot] Sync Assets'
+          commit-mesage: '[bot] Sync Assets'
           author:    'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
           committer: 'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
