@@ -28,13 +28,17 @@ jobs:
         env:
           FONT_FAMILY: ${{ matrix.font }}
       - run: .venv/bin/python scripts/generate-font-samples.py
-      - run: cat "built-$FONT_FAMILY/JPEG_EMBEDDED.md" >> "$GITHUB_STEP_SUMMARY"
-        env:
-          FONT_FAMILY: ${{ matrix.font }}
       - uses: actions/upload-artifact@v4
         with:
           name: built-${{ matrix.font }}
           path: built-${{ matrix.font }}/
+          retention-days: 3
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          path: built-${{ matrix.font }}/${{ matrix.font }}.html
+          archive: false
+          retention-days: 3
           if-no-files-found: error
 
   pull-request:
@@ -55,7 +59,11 @@ jobs:
           path: .
       - uses: peter-evans/create-pull-request@v7
         with:
-          add-paths: built-*/
+          add-paths: |
+            built-JetBrainsLINE35/
+            built-JetBrainsNotoJP35/
+            built-NotoSansLINE35/
+            built-NotoSansMonoJP35/
           base: ${{ github.ref_name }}
           branch:   bot/generated-fonts
           title: '[bot] Generated Fonts'

@@ -119,18 +119,14 @@ def generate_samples(directory: Path, renderer: str) -> None:
         sections.append((variant_file_name, style, fonts))
     png = render_sections(renderer, sections, *heading_fonts)
     (directory / "hero.png").write_bytes(png)
-    image_tag = f'<img src="hero.png" alt="{family_title}" style="max-width: 100%; height: auto;" />'
-    document.extend(("<section>", image_tag, "</section>"))
-    document.extend(("</body>", "</html>"))
-    # HTML も再出力できるようにコードを残す。
-    # (directory / "index.html").write_text("\n".join(document) + "\n", encoding="utf-8")
     (directory / "README.md").write_text(f"# {family_title}\n\n![{family_title}](hero.png)\n", encoding="utf-8")
-    # ジョブサマリーで相対パスに依存しないよう、JPEG を別の文書に埋め込む。
+    # HTML 単体でサンプルを開けるように、JPEG を埋め込む。
     with Image.open(BytesIO(png)) as image, BytesIO() as jpeg:
         image.save(jpeg, format="JPEG", quality=80)
         encoded_jpeg = base64.b64encode(jpeg.getvalue()).decode("ascii")
-    embedded_image_tag = image_tag.replace('src="hero.png"', f'src="data:image/jpeg;base64,{encoded_jpeg}"')
-    (directory / "JPEG_EMBEDDED.md").write_text(f"# {family_title}\n\n{embedded_image_tag}  \n", encoding="utf-8")
+    image_tag = f'<img src="data:image/jpeg;base64,{encoded_jpeg}" alt="{family_title}" style="max-width: 100%; height: auto;" />'
+    document.extend(("<section>", image_tag, "</section>", "</body>", "</html>"))
+    (directory / f"{file_name}.html").write_text("\n".join(document) + "\n", encoding="utf-8")
 
 
 def main() -> None:
