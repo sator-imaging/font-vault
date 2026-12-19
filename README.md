@@ -17,32 +17,29 @@
 
 # 書体サンプル
 
-## JetBrains Mono + 日本語フォント
+全４種類の組み合わせ
+- 英文フォント： JetBrains Mono / Noto Sans Mono
+- 日本語フォント： LINE Seed JP / Noto Sans JP
+
+
+## LINE Seed JP + 英文フォント
 
 ### [JetBrains LINE 35](./built-JetBrainsLINE35)
 
-JetBrains Mono + LINE Seed JP
-
 ![](./built-JetBrainsLINE35/hero.png)
-
-### [JetBrains Noto JP 35](./built-JetBrainsNotoJP35)
-
-JetBrains Mono + Noto Sans JP
-
-![](./built-JetBrainsNotoJP35/hero.png)
-
-
-## Noto Sans Mono + 日本語フォント
 
 ### [Noto Sans LINE 35](./built-NotoSansLINE35)
 
-Noto Sans Mono + LINE Seed JP
-
 ![](./built-NotoSansLINE35/hero.png)
 
-### [Noto Sans Mono JP 35](./built-NotoSansMonoJP35)
 
-Noto Sans Mono + Noto Sans JP
+## Noto Sans JP + 英文フォント
+
+### [JetBrains Noto JP 35](./built-JetBrainsNotoJP35)
+
+![](./built-JetBrainsNotoJP35/hero.png)
+
+### [Noto Sans Mono JP 35](./built-NotoSansMonoJP35)
 
 ![](./built-NotoSansMonoJP35/hero.png)
 
@@ -50,7 +47,6 @@ Noto Sans Mono + Noto Sans JP
 
 # 参考
 
-[@yuru7](https://github.com/yuru7) 氏のリポジトリ。
-
+[@yuru7](https://github.com/yuru7) 氏のリポジトリ
 - 元にしたスクリプト群： https://github.com/yuru7/PlemolJP
 - 日本語記号の優先処理： https://github.com/yuru7/udev-gothic
